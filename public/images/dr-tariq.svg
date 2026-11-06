@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgTariq" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDEAF6" />
+      <stop offset="100%" stop-color="#DCD6F0" />
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#bgTariq)" stroke="#7770A8" stroke-width="2" />
+  <!-- Male Doctor Avatar Silhouette -->
+  <circle cx="60" cy="46" r="22" fill="#E0AC69" />
+  <!-- Hair -->
+  <path d="M40,40 C40,26 48,22 60,22 C72,22 80,26 80,40 C80,42 78,44 76,38 C72,32 64,30 60,30 C54,30 46,33 44,38 C42,44 40,42 40,40 Z" fill="#2C3E50" />
+  <!-- Coat & Lavender Tie -->
+  <path d="M26,108 C26,82 38,72 60,72 C82,72 94,82 94,108 Z" fill="#FFFFFF" />
+  <path d="M52,72 L60,86 L68,72 Z" fill="#E2F2E9" />
+  <path d="M58,82 L62,82 L64,106 L56,106 Z" fill="#7770A8" />
+</svg>
+

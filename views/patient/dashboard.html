@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Portal — Smile Care</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Patient Left Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="/images/logo.svg" alt="Smile Care" class="sidebar-logo">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">My Healthcare</div>
+        <ul class="nav-list">
+          <li>
+            <a href="/patient/dashboard" class="nav-link active">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              My Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="#appointments" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              My Appointments
+            </a>
+          </li>
+          <li>
+            <a href="#records" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              Dental History & Charts
+            </a>
+          </li>
+          <li>
+            <a href="#prescriptions" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14h-2v-4H7v-2h4V6h2v4h4v2h-4z"></path>
+              </svg>
+              My Prescriptions
+            </a>
+          </li>
+          <li>
+            <a href="#billing" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+              My Invoices & Bills (PKR)
+            </a>
+          </li>
+          <li>
+            <a href="#doctors" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+              Doctor Availability
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-profile">
+          <div class="user-avatar-circle">JD</div>
+          <div class="user-mini-details">
+            <div class="user-mini-name">John Doe</div>
+            <div class="user-mini-role">Patient ID: PT-1001</div>
+          </div>
+        </div>
+        <div class="d-flex gap-1">
+          <button class="btn btn-outline btn-sm" id="openChangePassBtn" title="Change Password">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+            </svg>
+          </button>
+          <button class="btn btn-outline btn-sm logout-btn" title="Sign out of Smile Care">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="sidebar-toggle-btn" aria-label="Toggle Navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="header-title-group">
+            <h2>Patient Health Portal</h2>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="badge badge-mint">Verified Patient Profile</span>
+          <button class="btn btn-primary btn-sm logout-btn">Sign Out</button>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h2>Welcome back, John Doe</h2>
+            <p>Your smile is in great hands. Access your upcoming dental appointments, treatment history, and medical prescriptions securely.</p>
+          </div>
+          <div class="d-flex align-center gap-1">
+            <button class="btn btn-secondary btn-sm" id="openEditProfileBtn">
+              Edit My Profile
+            </button>
+            <div class="welcome-badge-id">
+              Patient MRN: PT-1001
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-box lavender">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <div class="metric-details">
+              <div class="metric-label">Next Appointment</div>
+              <div class="metric-value">10 Nov 2026</div>
+              <div class="metric-sub">11:00 AM • Dr. Sarah Jenkins</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-box mint">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+            </div>
+            <div class="metric-details">
+              <div class="metric-label">Dental Records</div>
+              <div class="metric-value">1 Charted</div>
+              <div class="metric-sub">Tooth #14 Composite Filling</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-box lavender">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14h-2v-4H7v-2h4V6h2v4h4v2h-4z"></path>
+              </svg>
+            </div>
+            <div class="metric-details">
+              <div class="metric-label">Prescriptions</div>
+              <div class="metric-value">2 Items</div>
+              <div class="metric-sub">Ibuprofen & Mouthwash</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-box mint">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <div class="metric-details">
+              <div class="metric-label">Outstanding Balance</div>
+              <div class="metric-value">PKR 0.00</div>
+              <div class="metric-sub">All past invoices settled</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Dental Records & Doctor Availability -->
+        <div class="dashboard-grid-2">
+          
+          <div class="section-card">
+            <div class="section-header">
+              <h3>My Clinical Visits & Appointments</h3>
+              <span class="badge badge-mint">Private & Confidential</span>
+            </div>
+            <div class="section-body" style="padding: 0;">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Attending Dentist</th>
+                      <th>Procedure</th>
+                      <th>Notes</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>2026-10-15 <br><span class="text-muted" style="font-size: 0.75rem;">10:00 AM</span></td>
+                      <td>Dr. Sarah Jenkins</td>
+                      <td>Tooth #14 Restoration</td>
+                      <td>Class II Composite Resin</td>
+                      <td><span class="badge badge-success">Completed</span></td>
+                    </tr>
+                    <tr>
+                      <td>2026-11-10 <br><span class="text-muted" style="font-size: 0.75rem;">11:00 AM</span></td>
+                      <td>Dr. Sarah Jenkins</td>
+                      <td>Scaling & Hygiene Polish</td>
+                      <td>Preventive Checkup</td>
+                      <td><span class="badge badge-warning">Upcoming</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Doctor Roster & Booking Shortcut -->
+          <div class="section-card">
+            <div class="section-header">
+              <h3>Clinic Dentists</h3>
+              <span class="badge badge-lavender">Booking Available</span>
+            </div>
+            <div class="section-body">
+              <div class="doctor-cards-list">
+                
+                <div class="doctor-item-card">
+                  <img src="/images/dr-sarah.svg" alt="Dr. Sarah Jenkins" class="doctor-avatar-img">
+                  <div class="doctor-info">
+                    <h4>Dr. Sarah Jenkins</h4>
+                    <div class="doctor-specialty">Orthodontics & Aesthetics</div>
+                    <div class="doctor-room">Mon–Fri: 9:00 AM – 5:00 PM</div>
+                  </div>
+                </div>
+
+                <div class="doctor-item-card">
+                  <img src="/images/dr-tariq.svg" alt="Dr. Tariq Mehmood" class="doctor-avatar-img">
+                  <div class="doctor-info">
+                    <h4>Dr. Tariq Mehmood</h4>
+                    <div class="doctor-specialty">Oral Surgery & Implants</div>
+                    <div class="doctor-room">Mon–Fri: 9:00 AM – 5:00 PM</div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="alert alert-info mt-3" style="font-size: 0.8rem; margin-bottom: 0;">
+                Your medical history and prescriptions are strictly protected and visible only to your attending dentist.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Profile -->
+  <div id="editProfileModal" class="modal-backdrop">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Update Contact & Medical Profile</h3>
+        <button type="button" class="modal-close-btn" id="closeEditProfileModal">&times;</button>
+      </div>
+      <form id="editProfileForm">
+        <div class="modal-body">
+          <div id="editProfileAlert" style="display:none;"></div>
+          <div class="form-group">
+            <label class="form-label" for="editPhone">Contact Mobile</label>
+            <input type="tel" id="editPhone" class="form-control" value="+92 300 9876543">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editEmergency">Emergency Contact</label>
+            <input type="text" id="editEmergency" class="form-control" value="Jane Doe (+92 300 1122334)">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editHistory">Known Allergies / Medical Details</label>
+            <textarea id="editHistory" class="form-control" rows="3">Mild penicillin allergy. No chronic systemic conditions. Regular 6-month dental checkups.</textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Change Password -->
+  <div id="changePasswordModal" class="modal-backdrop">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Change Patient Password</h3>
+        <button type="button" class="modal-close-btn" id="closeChangePassModal">&times;</button>
+      </div>
+      <form id="changePasswordForm">
+        <div class="modal-body">
+          <div id="changePassAlert" style="display:none;"></div>
+          <div class="form-group">
+            <label class="form-label" for="currentPass">Current Password *</label>
+            <input type="password" id="currentPass" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newPass">New Password (Min. 8 chars) *</label>
+            <input type="password" id="newPass" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirmPass">Confirm New Password *</label>
+            <input type="password" id="confirmPass" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Edit Profile
+      const editBtn = document.getElementById('openEditProfileBtn');
+      const editModal = document.getElementById('editProfileModal');
+      const closeEdit = document.getElementById('closeEditProfileModal');
+      const editForm = document.getElementById('editProfileForm');
+      const editAlert = document.getElementById('editProfileAlert');
+
+      if (editBtn) editBtn.addEventListener('click', () => editModal.classList.add('active'));
+      if (closeEdit) closeEdit.addEventListener('click', () => editModal.classList.remove('active'));
+
+      if (editForm) {
+        editForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const phone = document.getElementById('editPhone').value.trim();
+          const emergencyContact = document.getElementById('editEmergency').value.trim();
+          const medicalHistory = document.getElementById('editHistory').value.trim();
+
+          try {
+            const res = await fetch('/api/patient/profile', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ phone, emergencyContact, medicalHistory })
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+              editAlert.className = 'alert alert-success';
+              editAlert.textContent = data.message;
+              editAlert.style.display = 'block';
+              setTimeout(() => { editModal.classList.remove('active'); }, 1500);
+            } else {
+              editAlert.className = 'alert alert-danger';
+              editAlert.textContent = data.message || 'Failed to update profile.';
+              editAlert.style.display = 'block';
+            }
+          } catch (err) {
+            editAlert.className = 'alert alert-danger';
+            editAlert.textContent = 'Server connection error.';
+            editAlert.style.display = 'block';
+          }
+        });
+      }
+
+      // Change Password
+      const changePassBtn = document.getElementById('openChangePassBtn');
+      const changePassModal = document.getElementById('changePasswordModal');
+      const closeChangePass = document.getElementById('closeChangePassModal');
+      const changePassForm = document.getElementById('changePasswordForm');
+      const changePassAlert = document.getElementById('changePassAlert');
+
+      if (changePassBtn) changePassBtn.addEventListener('click', () => changePassModal.classList.add('active'));
+      if (closeChangePass) closeChangePass.addEventListener('click', () => changePassModal.classList.remove('active'));
+
+      if (changePassForm) {
+        changePassForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const currentPassword = document.getElementById('currentPass').value;
+          const newPassword = document.getElementById('newPass').value;
+          const confirmPassword = document.getElementById('confirmPass').value;
+
+          if (newPassword !== confirmPassword) {
+            changePassAlert.className = 'alert alert-danger';
+            changePassAlert.textContent = 'New passwords do not match.';
+            changePassAlert.style.display = 'block';
+            return;
+          }
+
+          try {
+            const res = await fetch('/api/change-password', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ currentPassword, newPassword })
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+              changePassAlert.className = 'alert alert-success';
+              changePassAlert.textContent = data.message;
+              changePassAlert.style.display = 'block';
+              changePassForm.reset();
+              setTimeout(() => { changePassModal.classList.remove('active'); }, 1500);
+            } else {
+              changePassAlert.className = 'alert alert-danger';
+              changePassAlert.textContent = data.message || 'Failed to update password.';
+              changePassAlert.style.display = 'block';
+            }
+          } catch (err) {
+            changePassAlert.className = 'alert alert-danger';
+            changePassAlert.textContent = 'Server connection error.';
+            changePassAlert.style.display = 'block';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+

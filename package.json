@@ -1,0 +1,22 @@
+{
+  "name": "smile-care-clinic",
+  "version": "1.0.0",
+  "description": "Smile Care - Dental Clinic Management System (SE University Project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/test_week2.js",
+    "test:week1": "node test/test_week1.js",
+    "test:week2": "node test/test_week2.js",
+    "seed": "node database/seed.js"
+  },
+  "keywords": [
+    "dental-clinic",
+    "healthcare",
+    "management-system",
+    "smile-care"
+  ],
+  "author": "Smile Care Team",
+  "license": "ISC"
+}
+
